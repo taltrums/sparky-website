@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sparky's Foundation</title>
+<meta name="description" content="Plain-English electrical guides for new apprentices. Volume 1 free, Volumes 2 and 3 on Gumroad.">
+<style>
+  :root {
+    --navy: #0b1a33;
+    --navy-2: #13294d;
+    --orange: #ff7a1a;
+    --blue: #3ab4ff;
+    --ink: #eef4ff;
+    --muted: #a9bcd9;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--navy);
+    color: var(--ink);
+    font-family: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.45;
+    min-height: 100vh;
+  }
+  header {
+    text-align: center;
+    padding: 28px 16px 12px;
+  }
+  .logo {
+    display: inline-block;
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--blue);
+    border: 2px solid var(--blue);
+    border-radius: 999px;
+    padding: 6px 14px;
+  }
+  header h1 {
+    font-size: 1.9rem;
+    margin: 16px 0 6px;
+    font-weight: 800;
+    line-height: 1.15;
+  }
+  header h1 span { color: var(--orange); }
+  header p { margin: 0; color: var(--muted); }
+
+  .grid {
+    max-width: 1080px;
+    margin: 20px auto 0;
+    padding: 0 16px 40px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+
+  .tile {
+    background: var(--navy-2);
+    border: 1px solid rgba(58,180,255,.22);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .tile img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+  .info {
+    padding: 14px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+  }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .name {
+    font-size: 1.05rem;
+    font-weight: 800;
+    margin: 0;
+  }
+  .price {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--orange);
+  }
+  .price.free { color: var(--blue); }
+  .desc {
+    color: var(--muted);
+    font-size: .92rem;
+    margin: 0 0 6px;
+  }
+  a.btn {
+    margin-top: auto;
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    padding: 13px 16px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 1rem;
+  }
+  a.btn.free { background: var(--blue); color: var(--navy); }
+  a.btn.paid { background: var(--orange); color: var(--navy); }
+
+  .bundle {
+    max-width: 1080px;
+    margin: -24px auto 32px;
+    padding: 0 16px;
+  }
+  .bundle a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: var(--navy-2);
+    border: 2px solid var(--orange);
+    border-radius: 16px;
+    padding: 16px 20px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .bundle strong { font-size: 1.1rem; }
+  .bundle span { color: var(--muted); font-size: .92rem; display: block; }
+  .bundle em {
+    font-style: normal;
+    font-weight: 800;
+    background: var(--orange);
+    color: var(--navy);
+    padding: 10px 16px;
+    border-radius: 10px;
+    white-space: nowrap;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: .8rem;
+    padding: 0 16px 32px;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Sparky's Foundation</div>
+  <h1>Learn electrics <span>the simple way</span></h1>
+  <p>Plain-English guides for complete beginners and new apprentices.</p>
+</header>
+
+<main class="grid">
+  <article class="tile">
+    <img src="images/volume-1.png" alt="Volume 1 cover, Sparky's Foundation">
+    <div class="info">
+      <div class="row">
+        <p class="name">Volume 1</p>
+        <span class="price free">FREE</span>
+      </div>
+      <p class="desc">The starting point. Earthing, cut-outs, circuits and the basics you need before anything else.</p>
+      <a class="btn free" href="Volume-1/">Read Volume 1</a>
+    </div>
+  </article>
+
+  <article class="tile">
+    <img src="images/volume-2.png" alt="Volume 2 cover, Sparky's Foundation">
+    <div class="info">
+      <div class="row">
+        <p class="name">Volume 2</p>
+        <span class="price">£10</span>
+      </div>
+      <p class="desc">The next step up. Built on Volume 1, for learners who want to go further.</p>
+      <a class="btn paid" href="https://sparkguide6.gumroad.com/l/tygmcp?wanted=true">Buy Volume 2</a>
+    </div>
+  </article>
+  <article class="tile">
+    <img src="images/volume-3.png" alt="Volume 3 cover, Sparky's Foundation">
+    <div class="info">
+      <div class="row">
+        <p class="name">Volume 3</p>
+        <span class="price">£10</span>
+      </div>
+      <p class="desc">What the fuse board actually powers. Lights, sockets, cookers, showers, heat pumps and car chargers.</p>
+      <a class="btn paid" href="https://sparkguide6.gumroad.com/l/blpfdj?wanted=true">Buy Volume 3</a>
+    </div>
+  </article>
+</main>
+
+<section class="bundle">
+  <a href="https://sparkguide6.gumroad.com/l/mrpmk?wanted=true">
+    <div><strong>Volumes 2 + 3 bundle: £15</strong><span>Get both and save £5.</span></div>
+    <em>Buy the bundle</em>
+  </a>
+</section>
+
+<footer>
+  Sparky's Foundation. Guides for learning, not a substitute for proper training or qualifications.
+</footer>
+<!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9d9db5c9e58b4c988bb35d2810454e04"}'></script><!-- Cloudflare Pages Analytics --><!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9d9db5c9e58b4c988bb35d2810454e04"}'></script><!-- Cloudflare Pages Analytics --></body>
+</html>
