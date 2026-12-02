@@ -67,7 +67,6 @@ function SiteHeader({ go, compact = false }) {
       <nav aria-label="Main navigation">
         <InternalLink go={go} href="/Volume-1/">Free guide</InternalLink>
         <InternalLink go={go} href="/guides">All guides</InternalLink>
-        <InternalLink go={go} href="/admin/" className="nav-admin">Insights</InternalLink>
       </nav>
     </div>
   </header>;
@@ -90,7 +89,7 @@ function Home({ go }) {
         <div className="container hero-inner">
           <div className="hero-copy">
             <p className="eyebrow"><span className="live-dot" /> THE TRADE, EXPLAINED</p>
-            <h1>Learn electrics.<br /><em>Feel the click.</em></h1>
+            <h1>Relearning electrics from the start? <em>So am I.</em></h1>
             <p className="hero-description">From power station to your front door, get the big picture before the complicated bits. Clear lessons. Real diagrams. Zero jargon walls.</p>
             <div className="hero-actions">
               <InternalLink go={go} href="/Volume-1/" className="button button-primary">Read Volume 1 <span aria-hidden="true">↗</span></InternalLink>
@@ -101,12 +100,23 @@ function Home({ go }) {
           <div className="hero-art" aria-label="Volume 1 guide cover">
             <div className="orbit orbit-one" /><div className="orbit orbit-two" />
             <div className="hero-card"><img src="/images/volume-1.jpg" alt="Sparky's Foundation Volume 1 cover" width="1013" height="1350" fetchPriority="high" /></div>
-            <div className="hero-stamp"><span>START HERE</span><strong>01 / 03</strong></div>
+            <div className="hero-stamp"><span>START HERE</span></div>
             <svg className="hero-wire" viewBox="0 0 380 280" fill="none" aria-hidden="true"><path d="M0 220h82l42-42h86l55-55h114" /><path d="M0 255h115l42-42h75l63-63h85" /><circle cx="210" cy="178" r="5" /><circle cx="295" cy="150" r="5" /></svg>
           </div>
         </div>
-        <div className="hero-bottom container"><span>SCROLL TO EXPLORE</span><span className="scroll-rule" /><span>POWER YOUR CURIOSITY</span></div>
       </section>
+
+      <section className="practice-section" id="practice" aria-labelledby="practice-heading"><div className="container practice-inner">
+        <div className="practice-copy"><p className="eyebrow">KEEP PRACTISING</p><h2 id="practice-heading">Keep learning with me.</h2><p>Electrical practice tips and new guide updates, straight to your inbox.</p></div>
+        <div className="practice-signup">
+          {/* Replace this preview placeholder with the supplied Kit form embed. */}
+          <form className="practice-form" aria-label="Email sign-up" aria-describedby="practice-status" onSubmit={(event) => event.preventDefault()}>
+            <label htmlFor="practice-email">Your email address</label>
+            <div className="practice-fields"><input id="practice-email" name="email" type="email" autoComplete="email" placeholder="you@example.com" disabled /><button type="submit" className="button button-primary" disabled>Coming soon</button></div>
+          </form>
+          <p className="practice-status" id="practice-status">Email sign-up opens soon.</p>
+        </div>
+      </div></section>
 
       <section className="signal-section section-pad" id="how-it-works"><div className="container">
         <div className="section-heading"><p className="eyebrow">THE BIG PICTURE</p><h2>Follow the current.</h2><p>Volume 1 traces electricity across the whole journey. Every lesson builds on the last, so the terms finally connect.</p></div>
@@ -120,7 +130,7 @@ function Home({ go }) {
           <article className="volume-card"><div className="volume-image"><img src="/images/volume-2.jpg" alt="Volume 2 cover" loading="lazy" /></div><div className="volume-content"><div className="volume-meta"><span>THE NEXT STEP</span><strong>£10</strong></div><h3>Volume 2</h3><p>Inside the house: meter, fuse board, RCDs, and earthing.</p><ProductLink href={PRODUCTS.volume2} spot="home-volume-2" className="text-link">Get Volume 2 <span aria-hidden="true">↗</span></ProductLink></div></article>
           <article className="volume-card"><div className="volume-image"><img src="/images/volume-3.jpg" alt="Volume 3 cover" loading="lazy" /></div><div className="volume-content"><div className="volume-meta"><span>THE NEXT STEP</span><strong>£10</strong></div><h3>Volume 3</h3><p>What the fuse board powers: lights, sockets, cookers, showers, heat pumps, and car chargers.</p><ProductLink href={PRODUCTS.volume3} spot="home-volume-3" className="text-link">Get Volume 3 <span aria-hidden="true">↗</span></ProductLink></div></article>
         </div>
-        <div className="bundle-banner"><div><p className="eyebrow">THE BUNDLE</p><h3>Keep the momentum going.</h3><p>Volumes 2 and 3 together for £15.</p></div><ProductLink href={PRODUCTS.bundle} spot="home-bundle" className="button button-primary">Get both for £15 <span aria-hidden="true">↗</span></ProductLink></div>
+        <div className="bundle-banner"><div><p className="eyebrow">THE BUNDLE <span className="bundle-saving">Save £5</span></p><h3>Keep the momentum going.</h3><p>Volumes 2 and 3 together for £15.</p></div><ProductLink href={PRODUCTS.bundle} spot="home-bundle" className="button button-primary">Get both for £15 <span aria-hidden="true">↗</span></ProductLink></div>
       </div></section>
       <section className="closing-section section-pad"><div className="container closing-inner"><p className="eyebrow">START WITH A SINGLE QUESTION</p><h2>What is electricity, <em>really?</em></h2><p>Find out in the first chapter. Then follow the whole journey.</p><InternalLink go={go} href="/Volume-1/" className="button button-primary">Open the free guide <span aria-hidden="true">↗</span></InternalLink></div></section>
     </main>
@@ -208,7 +218,7 @@ function Results({ go }) {
   const answered = Object.keys(answers).length;
   const correct = chapters.reduce((count, chapter) => count + [chapter.lesson.comprehensionQuiz, ...chapter.lesson.learningQuiz]
     .filter((quiz, index) => answers[answerKey(chapter, index)] === quiz.correctAnswer).length, 0);
-  return <><SiteHeader go={go} compact /><main className="results-page"><div className="container results-inner"><p className="eyebrow">VOLUME 1 / YOUR RESULTS</p><h1>{answered === TOTAL_QUESTIONS ? 'You completed the journey.' : 'Your journey so far.'}</h1><p className="results-lead">The story of electricity is starting to connect. Keep the momentum going.</p><div className="results-score"><strong>{correct}<span> / {answered}</span></strong><p>questions correct · {TOTAL_QUESTIONS - answered} still to answer</p></div><div className="results-actions"><InternalLink go={go} href="/Volume-1/" className="button button-ghost">Review Volume 1</InternalLink><ProductLink href={PRODUCTS.volume2} spot="results-volume-2" className="button button-primary">Continue to Volume 2 <span aria-hidden="true">↗</span></ProductLink></div><div className="results-chapters">{chapters.map((chapter) => { const done = [chapter.lesson.comprehensionQuiz, ...chapter.lesson.learningQuiz].filter((_, index) => answers[answerKey(chapter, index)]).length; return <InternalLink go={go} key={chapter.id} href={routeFor(chapter.id)}><span>{String(chapter.id).padStart(2, '0')}</span><strong>{chapter.title}</strong><small>{done} / 4 answered</small></InternalLink>; })}</div><div className="bundle-banner"><div><p className="eyebrow">MORE TO EXPLORE</p><h3>Get Volumes 2 + 3 together.</h3><p>Keep the full series close for £15.</p></div><ProductLink href={PRODUCTS.bundle} spot="results-bundle" className="button button-primary">Get the bundle <span aria-hidden="true">↗</span></ProductLink></div></div></main><SiteFooter go={go} /></>;
+  return <><SiteHeader go={go} compact /><main className="results-page"><div className="container results-inner"><p className="eyebrow">VOLUME 1 / YOUR RESULTS</p><h1>{answered === TOTAL_QUESTIONS ? 'You completed the journey.' : 'Your journey so far.'}</h1><p className="results-lead">The story of electricity is starting to connect. Keep the momentum going.</p><div className="results-score"><strong>{correct}<span> / {answered}</span></strong><p>questions correct · {TOTAL_QUESTIONS - answered} still to answer</p></div><div className="results-actions"><InternalLink go={go} href="/Volume-1/" className="button button-ghost">Review Volume 1</InternalLink><ProductLink href={PRODUCTS.volume2} spot="results-volume-2" className="button button-primary">Continue to Volume 2 <span aria-hidden="true">↗</span></ProductLink></div><div className="results-chapters">{chapters.map((chapter) => { const done = [chapter.lesson.comprehensionQuiz, ...chapter.lesson.learningQuiz].filter((_, index) => answers[answerKey(chapter, index)]).length; return <InternalLink go={go} key={chapter.id} href={routeFor(chapter.id)}><span>{String(chapter.id).padStart(2, '0')}</span><strong>{chapter.title}</strong><small>{done} / 4 answered</small></InternalLink>; })}</div><div className="bundle-banner"><div><p className="eyebrow">MORE TO EXPLORE <span className="bundle-saving">Save £5</span></p><h3>Get Volumes 2 + 3 together.</h3><p>Keep the full series close for £15.</p></div><ProductLink href={PRODUCTS.bundle} spot="results-bundle" className="button button-primary">Get the bundle <span aria-hidden="true">↗</span></ProductLink></div></div></main><SiteFooter go={go} /></>;
 }
 
 function Library({ go }) {
